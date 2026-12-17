@@ -3,11 +3,12 @@
 ![React](https://img.shields.io/badge/React-19-blue)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)
 ![Azure](https://img.shields.io/badge/Azure-Cloud-0078D4)
-![License](https://img.shields.io/badge/license-Academic-lightgrey)
 
 # OmniMarket
 
-Marketplace digital desenvolvido para conectar compradores e microempreendedores em uma única plataforma moderna, segura e escalável.
+Marketplace digital desenvolvido em equipe para conectar compradores e microempreendedores em uma única plataforma.
+
+**Projeto principal do portfólio:** este repositório reúne a API, o frontend web e a documentação técnica do TCC. Consulte também as versões independentes [Omni-Api](https://github.com/Lschanhi/Omni-Api), [Api-Omni](https://github.com/Lschanhi/Api-Omni) e [Omni-Web](https://github.com/Lschanhi/Omni-Web).
 
 ---
 
@@ -145,35 +146,33 @@ O OmniMarket centraliza essas funcionalidades em uma única solução.
 ```text
 /
 ├── backend/
-│   ├── Controllers
-│   ├── Services
-│   ├── Repositories
-│   ├── Models
-│   ├── DTOs
-│   ├── Middleware
-│   └── Infrastructure
-│
+│   ├── Controllers/
+│   ├── Services/
+│   ├── Models/
+│   ├── Data/
+│   ├── Database/
+│   ├── Migrations/
+│   ├── Middleware/
+│   └── Omnimarket.Api.Tests/
 ├── frontend/
-│   ├── src
-│   │   ├── pages
-│   │   ├── components
-│   │   ├── services
-│   │   ├── stores
-│   │   └── routes
-│
+│   └── src/
+│       ├── Components/
+│       ├── Services/
+│       ├── pages/
+│       ├── store/
+│       └── routes/
 ├── docs/
-│   ├── Arquitetura
-│   ├── API
-│   ├── RBAC
-│   ├── QA
-│   ├── Plano de Testes
-│   └── Manual Operacional
-│
-└── .github/
-    └── workflows
+├── mobile/                 # espaço reservado para evolução
+└── .github/workflows/
 ```
 
----
+## Documentação técnica
+
+- [Arquitetura](docs/ARQUITETURA.md) e [API](docs/API.md)
+- [Permissões (RBAC)](docs/RBAC.md)
+- [Plano de testes](docs/PLANO_DE_TESTE.md), [manual de teste](docs/MANUAL_DE_TESTE.md) e [checklist de QA](docs/QA_CHECKLIST.md)
+- [Deploy no Azure](docs/AZURE_APP_SERVICE_DEPLOY.md) e [deploy no Render](docs/RENDER_DEPLOY.md)
+- [Manual de operação](docs/MANUAL_OPERACAO_APLICATIVO.md)
 
 ## Segurança
 
@@ -181,7 +180,7 @@ O projeto implementa:
 
 * Autenticação JWT
 * Controle de acesso baseado em papéis (RBAC)
-* Criptografia de senhas com Hash + Salt
+* Armazenamento de senhas com hash e salt
 * Validação de CPF e CNPJ
 * Proteção contra acesso indevido a recursos
 * Controle de permissões por usuário e loja
@@ -218,6 +217,10 @@ https://omnimarket-api-prod.azurewebsites.net/swagger
 
 ## Executando Localmente
 
+Requisitos: SDK .NET 9, Node.js compatível com o Vite 8 (o workflow utiliza Node.js 24), npm e SQL Server de desenvolvimento. Consulte [as configurações de exemplo](.env.example) e [o exemplo de configurações locais](backend/appsettings.Local.example.json); configure segredos por variáveis de ambiente ou armazenamento seguro. Não utilize credenciais ou bancos de produção para testes locais.
+
+As URLs de deploy acima são referências registradas no projeto; sua disponibilidade não foi validada neste documento.
+
 ### Backend
 
 ```bash
@@ -230,7 +233,7 @@ dotnet run --project backend/OmniMarket.API.csproj
 ### Frontend
 
 ```bash
-npm --prefix frontend install
+npm --prefix frontend ci
 npm --prefix frontend run dev
 ```
 
